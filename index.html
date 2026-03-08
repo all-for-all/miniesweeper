@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💣 扫雷游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="app">
+            <!-- 头部 -->
+            <header>
+                <div class="header-content">
+                    <h1>💣 扫雷游戏</h1>
+                    <button class="theme-toggle" id="themeToggle" title="切换主题">
+                        <span class="sun">☀️</span>
+                        <span class="moon">🌙</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 难度选择 -->
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-difficulty="easy">
+                    <span class="diff-icon">🌱</span>
+                    <span class="diff-name">初级</span>
+                    <span class="diff-info">9×9 · 10雷</span>
+                </button>
+                <button class="difficulty-btn" data-difficulty="medium">
+                    <span class="diff-icon">🌿</span>
+                    <span class="diff-name">中级</span>
+                    <span class="diff-info">16×16 · 40雷</span>
+                </button>
+                <button class="difficulty-btn" data-difficulty="hard">
+                    <span class="diff-icon">🌳</span>
+                    <span class="diff-name">高级</span>
+                    <span class="diff-info">16×30 · 99雷</span>
+                </button>
+                <button class="difficulty-btn" data-difficulty="custom">
+                    <span class="diff-icon">⚙️</span>
+                    <span class="diff-name">自定义</span>
+                    <span class="diff-info">设置大小</span>
+                </button>
+            </div>
+
+            <!-- 自定义设置面板 -->
+            <div class="custom-panel" id="customPanel">
+                <div class="custom-input">
+                    <label>行数</label>
+                    <input type="number" id="customRows" min="5" max="30" value="10">
+                </div>
+                <div class="custom-input">
+                    <label>列数</label>
+                    <input type="number" id="customCols" min="5" max="50" value="10">
+                </div>
+                <div class="custom-input">
+                    <label>地雷数</label>
+                    <input type="number" id="customMines" min="1" max="500" value="15">
+                </div>
+            </div>
+
+            <!-- 游戏状态栏 -->
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-icon">💣</span>
+                    <span class="status-value" id="mineCount">10</span>
+                </div>
+                <button class="restart-btn" id="restartBtn" title="重新开始">
+                    <span class="face" id="faceEmoji">😊</span>
+                </button>
+                <div class="status-item">
+                    <span class="status-icon">⏱️</span>
+                    <span class="status-value" id="timer">000</span>
+                </div>
+            </div>
+
+            <!-- 游戏面板 -->
+            <div class="game-container">
+                <div class="board" id="board"></div>
+            </div>
+
+            <!-- 游戏结果弹窗 -->
+            <div class="modal" id="modal">
+                <div class="modal-content">
+                    <div class="modal-icon" id="modalIcon">🎉</div>
+                    <h2 class="modal-title" id="modalTitle">恭喜胜利！</h2>
+                    <p class="modal-message" id="modalMessage">用时：00:00</p>
+                    <div class="modal-stats" id="modalStats"></div>
+                    <button class="modal-btn" id="modalBtn">再来一局</button>
+                </div>
+            </div>
+
+            <!-- 排行榜 -->
+            <div class="leaderboard-section">
+                <button class="leaderboard-toggle" id="leaderboardToggle">
+                    🏆 排行榜
+                    <span class="toggle-arrow">▼</span>
+                </button>
+                <div class="leaderboard" id="leaderboard">
+                    <div class="leaderboard-tabs">
+                        <button class="tab-btn active" data-tab="easy">初级</button>
+                        <button class="tab-btn" data-tab="medium">中级</button>
+                        <button class="tab-btn" data-tab="hard">高级</button>
+                    </div>
+                    <div class="leaderboard-content" id="leaderboardContent">
+                        <!-- 动态填充 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏说明 -->
+            <div class="instructions">
+                <p><strong>操作说明：</strong></p>
+                <p>🖱️ 左键点击 - 揭开格子</p>
+                <p>🖱️ 右键点击 - 标记/取消旗帜</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音效 -->
+    <audio id="soundClick" preload="auto"></audio>
+    <audio id="soundFlag" preload="auto"></audio>
+    <audio id="soundWin" preload="auto"></audio>
+    <audio id="soundLose" preload="auto"></audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
